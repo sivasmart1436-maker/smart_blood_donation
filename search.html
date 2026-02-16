@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block title %}Find Donors — SmartBlood{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="page-header__bg"></div>
+    <div class="page-header__content">
+        <div class="page-header__icon"><i class="fas fa-search"></i></div>
+        <h1 class="page-header__title">Find Donors</h1>
+        <p class="page-header__subtitle">Search for available blood donors by blood group and location.</p>
+    </div>
+</section>
+
+<section class="search-section">
+    <div class="container">
+        <!-- Search Form -->
+        <div class="form-card reveal" style="max-width: 600px;">
+            <form method="POST" action="{{ url_for('search') }}">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Blood Group</label>
+                        <select name="blood_group" class="form-control">
+                            <option value="">All Blood Groups</option>
+                            <option value="A+" {{ 'selected' if blood_group=='A+' }}>A+</option>
+                            <option value="A-" {{ 'selected' if blood_group=='A-' }}>A−</option>
+                            <option value="B+" {{ 'selected' if blood_group=='B+' }}>B+</option>
+                            <option value="B-" {{ 'selected' if blood_group=='B-' }}>B−</option>
+                            <option value="AB+" {{ 'selected' if blood_group=='AB+' }}>AB+</option>
+                            <option value="AB-" {{ 'selected' if blood_group=='AB-' }}>AB−</option>
+                            <option value="O+" {{ 'selected' if blood_group=='O+' }}>O+</option>
+                            <option value="O-" {{ 'selected' if blood_group=='O-' }}>O−</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" name="city" class="form-control" placeholder="Enter city name"
+                            value="{{ city }}">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary">
+                            <i class="fas fa-search"></i> Search Donors
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results -->
+        {% if searched %}
+        <div style="margin-top: 40px;">
+            {% if donors %}
+            <p style="color: var(--text-secondary); margin-bottom: 20px; text-align: center;">
+                <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                Found <strong>{{ donors|length }}</strong> donor{{ 's' if donors|length != 1 }} matching your criteria
+            </p>
+            <div class="results-grid">
+                {% for donor in donors %}
+                <div class="donor-card reveal">
+                    <div class="donor-card__header">
+                        <div class="donor-card__avatar">
+                            {{ donor['name'][0] | upper }}
+                        </div>
+                        <div>
+                            <div class="donor-card__name">{{ donor['name'] }}</div>
+                            <span class="donor-card__blood">{{ donor['blood_group'] }}</span>
+                        </div>
+                    </div>
+                    <div class="donor-card__info">
+                        <div class="donor-card__info-item">
+                            <i class="fas fa-map-marker-alt"></i> {{ donor['city'] }}
+                        </div>
+                        <div class="donor-card__info-item">
+                            <i class="fas fa-phone"></i> {{ donor['phone'] }}
+                        </div>
+                        <div class="donor-card__info-item">
+                            <i class="fas fa-envelope"></i> {{ donor['email'] }}
+                        </div>
+                        <div class="donor-card__info-item">
+                            <i class="fas fa-birthday-cake"></i> Age: {{ donor['age'] }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-results">
+                <i class="fas fa-search"></i>
+                <p>No donors found matching your criteria.</p>
+                <p style="font-size: 0.9rem; margin-top: 8px;">Try a different blood group or city.</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: smart-blood-donation
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app

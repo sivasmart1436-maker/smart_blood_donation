@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Register as Donor — SmartBlood{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="page-header__bg"></div>
+    <div class="page-header__content">
+        <div class="page-header__icon"><i class="fas fa-hand-holding-heart"></i></div>
+        <h1 class="page-header__title">Become a Donor</h1>
+        <p class="page-header__subtitle">Register as a blood donor and help save lives. It only takes a minute.</p>
+    </div>
+</section>
+
+<section class="form-section">
+    <div class="container">
+        <div class="form-card reveal">
+            <form method="POST" action="{{ url_for('register') }}">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address <span class="required">*</span></label>
+                        <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <input type="tel" name="phone" class="form-control" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Group <span class="required">*</span></label>
+                        <select name="blood_group" class="form-control" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A−</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B−</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB−</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O−</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Age <span class="required">*</span></label>
+                        <input type="number" name="age" class="form-control" placeholder="18 - 65" min="18" max="65"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>City <span class="required">*</span></label>
+                        <input type="text" name="city" class="form-control" placeholder="Your city" required>
+                    </div>
+                    <div class="form-group form-group--full">
+                        <label>Address</label>
+                        <textarea name="address" class="form-control" placeholder="Your full address (optional)"
+                            rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary">
+                            <i class="fas fa-user-plus"></i> Register as Donor
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

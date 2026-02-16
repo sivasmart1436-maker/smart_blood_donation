@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% block title %}SmartBlood — Donate Blood, Save Lives{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__particles">
+        <div class="hero__particle"></div>
+        <div class="hero__particle"></div>
+        <div class="hero__particle"></div>
+        <div class="hero__particle"></div>
+        <div class="hero__particle"></div>
+        <div class="hero__particle"></div>
+    </div>
+    <div class="container">
+        <div class="hero__content">
+            <div class="hero__badge">
+                <i class="fas fa-circle"></i>
+                Every Drop Counts
+            </div>
+            <h1 class="hero__title">
+                Donate Blood,<br>
+                <span>Save a Life</span> Today
+            </h1>
+            <p class="hero__subtitle">
+                SmartBlood connects generous donors with patients in need.
+                Register as a donor, request blood in emergencies, and help us
+                build a healthier community — one donation at a time.
+            </p>
+            <div class="hero__actions">
+                <a href="{{ url_for('register') }}" class="btn btn--primary">
+                    <i class="fas fa-hand-holding-heart"></i> Become a Donor
+                </a>
+                <a href="{{ url_for('request_blood') }}" class="btn btn--outline">
+                    <i class="fas fa-tint"></i> Request Blood
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics -->
+<section class="stats">
+    <div class="container">
+        <div class="stats__grid">
+            <div class="stat-card reveal">
+                <div class="stat-card__icon"><i class="fas fa-users"></i></div>
+                <div class="stat-card__number" data-count="{{ donor_count }}">0+</div>
+                <div class="stat-card__label">Registered Donors</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-card__icon"><i class="fas fa-hand-holding-medical"></i></div>
+                <div class="stat-card__number" data-count="{{ request_count }}">0+</div>
+                <div class="stat-card__label">Blood Requests</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-card__icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="stat-card__number" data-count="{{ city_count }}">0+</div>
+                <div class="stat-card__label">Cities Covered</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-card__icon"><i class="fas fa-heartbeat"></i></div>
+                <div class="stat-card__number" data-count="8">0+</div>
+                <div class="stat-card__label">Blood Groups</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-header__tag">
+                <i class="fas fa-cogs"></i> How It Works
+            </div>
+            <h2 class="section-header__title">Simple Steps to Save Lives</h2>
+            <p class="section-header__desc">
+                Whether you're donating blood or requesting it, our platform makes the process quick and seamless.
+            </p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card reveal">
+                <div class="step-card__num">1</div>
+                <div class="step-card__icon"><i class="fas fa-user-plus"></i></div>
+                <h3 class="step-card__title">Register</h3>
+                <p class="step-card__text">Sign up as a blood donor with your details and blood group information.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-card__num">2</div>
+                <div class="step-card__icon"><i class="fas fa-search"></i></div>
+                <h3 class="step-card__title">Search & Match</h3>
+                <p class="step-card__text">Patients search for matching donors by blood group and location.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-card__num">3</div>
+                <div class="step-card__icon"><i class="fas fa-phone-alt"></i></div>
+                <h3 class="step-card__title">Connect</h3>
+                <p class="step-card__text">Get connected with donors instantly and arrange the donation.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-card__num">4</div>
+                <div class="step-card__icon"><i class="fas fa-heart"></i></div>
+                <h3 class="step-card__title">Save Lives</h3>
+                <p class="step-card__text">Complete the donation and help save someone's precious life.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blood Groups -->
+<section class="blood-groups">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-header__tag">
+                <i class="fas fa-tint"></i> Blood Types
+            </div>
+            <h2 class="section-header__title">All Blood Groups Supported</h2>
+            <p class="section-header__desc">
+                We support all major blood groups. Find the right match for your needs.
+            </p>
+        </div>
+        <div class="bg-grid">
+            <div class="bg-card reveal">
+                <div class="bg-card__type">A+</div>
+                <div class="bg-card__label">A Positive</div>
+            </div>
+            <div class="bg-card reveal">
+                <div class="bg-card__type">A−</div>
+                <div class="bg-card__label">A Negative</div>
+            </div>
+            <div class="bg-card reveal">
+                <div class="bg-card__type">B+</div>
+                <div class="bg-card__label">B Positive</div>
+            </div>
+            <div class="bg-card reveal">
+                <div class="bg-card__type">B−</div>
+                <div class="bg-card__label">B Negative</div>
+            </div>
+            <div class="bg-card reveal">
+                <div class="bg-card__type">AB+</div>
+                <div class="bg-card__label">AB Positive</div>
+            </div>
+            <div class="bg-card reveal">
+                <div class="bg-card__type">AB−</div>
+                <div class="bg-card__label">AB Negative</div>
+            </div>
+            <div class="bg-card reveal">
+                <div class="bg-card__type">O+</div>
+                <div class="bg-card__label">O Positive</div>
+            </div>
+            <div class="bg-card reveal">
+                <div class="bg-card__type">O−</div>
+                <div class="bg-card__label">O Negative</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="cta__bg"></div>
+    <div class="cta__content reveal">
+        <h2 class="cta__title">Ready to Make a Difference?</h2>
+        <p class="cta__text">
+            Your single donation can save up to 3 lives. Join our community of heroes and make a lasting impact.
+        </p>
+        <div class="hero__actions" style="justify-content: center;">
+            <a href="{{ url_for('register') }}" class="btn btn--primary">
+                <i class="fas fa-hand-holding-heart"></i> Register Now
+            </a>
+            <a href="{{ url_for('search') }}" class="btn btn--outline">
+                <i class="fas fa-search"></i> Find a Donor
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

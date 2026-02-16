@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Blood Donation{% endblock %}</title>
+    <meta name="description" content="Smart Blood Donation — Register as a donor, request blood, and save lives.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>Smart<strong>Blood</strong></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="{{ url_for('index') }}" class="nav-link">Home</a></li>
+                <li><a href="{{ url_for('register') }}" class="nav-link">Become a Donor</a></li>
+                <li><a href="{{ url_for('request_blood') }}" class="nav-link">Request Blood</a></li>
+                <li><a href="{{ url_for('search') }}" class="nav-link">Find Donors</a></li>
+                {% if session.get('logged_in') %}
+                <li><a href="{{ url_for('admin') }}" class="nav-link">Dashboard</a></li>
+                <li><a href="{{ url_for('logout') }}" class="nav-link nav-link--logout">Logout</a></li>
+                {% else %}
+                <li><a href="{{ url_for('login') }}" class="nav-link nav-link--login">Admin</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash flash--{{ category }}">
+            <div class="flash__icon">
+                {% if category == 'success' %}<i class="fas fa-check-circle"></i>
+                {% elif category == 'error' %}<i class="fas fa-exclamation-circle"></i>
+                {% elif category == 'warning' %}<i class="fas fa-exclamation-triangle"></i>
+                {% else %}<i class="fas fa-info-circle"></i>{% endif %}
+            </div>
+            <p class="flash__text">{{ message }}</p>
+            <button class="flash__close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <a href="{{ url_for('index') }}" class="footer__logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Smart<strong>Blood</strong></span>
+                    </a>
+                    <p>Connecting donors with those in need. Every drop counts, every donor matters.</p>
+                </div>
+                <div class="footer__links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        <li><a href="{{ url_for('register') }}">Become a Donor</a></li>
+                        <li><a href="{{ url_for('request_blood') }}">Request Blood</a></li>
+                        <li><a href="{{ url_for('search') }}">Find Donors</a></li>
+                    </ul>
+                </div>
+                <div class="footer__links">
+                    <h4>Blood Groups</h4>
+                    <ul>
+                        <li>A+ &bull; A&minus;</li>
+                        <li>B+ &bull; B&minus;</li>
+                        <li>AB+ &bull; AB&minus;</li>
+                        <li>O+ &bull; O&minus;</li>
+                    </ul>
+                </div>
+                <div class="footer__contact">
+                    <h4>Emergency</h4>
+                    <p><i class="fas fa-phone"></i> +91 1800-XXX-XXXX</p>
+                    <p><i class="fas fa-envelope"></i> help@smartblood.org</p>
+                    <div class="footer__social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 SmartBlood Donation. All rights reserved. Made with <i class="fas fa-heart"
+                        style="color: var(--primary);"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
